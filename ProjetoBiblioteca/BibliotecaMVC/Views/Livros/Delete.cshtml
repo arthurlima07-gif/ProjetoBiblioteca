@@ -1,0 +1,39 @@
+@model BibliotecaMVC.Models.Livro
+
+@{
+    ViewData["Title"] = "Excluir";
+}
+
+<h1>Excluir Livro</h1>
+
+<h3>Deseja realmente excluir este livro?</h3>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">Nome</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+
+    <dt class="col-sm-3">Autor</dt>
+    <dd class="col-sm-9">@Model.Autor</dd>
+
+    <dt class="col-sm-3">Categoria</dt>
+    <dd class="col-sm-9">@Model.Categoria</dd>
+
+</dl>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="Id"/>
+
+    <input type="submit"
+           value="Excluir"
+           class="btn btn-danger"/>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

@@ -1,0 +1,92 @@
+@model IEnumerable<BibliotecaMVC.Models.Emprestimo>
+
+@{
+    ViewData["Title"] = "Histórico";
+
+    bool administrador =
+        Context.Session.GetString("EhAdministrador") == "True";
+
+    int usuarioId =
+        Context.Session.GetInt32("UsuarioId") ?? 0;
+}
+
+<h1>Histórico de Empréstimos</h1>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Sucesso"]
+    </div>
+}
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Erro"]
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+    <tr>
+        <th>Usuário</th>
+        <th>Livro</th>
+        <th>Empréstimo</th>
+        <th>Devolver Até</th>
+        <th>Devolução</th>
+        <th>Status</th>
+        <th>Multa</th>
+        <th></th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.Usuario?.NomeCompleto</td>
+
+            <td>@item.Livro?.Nome</td>
+
+            <td>@item.DataEmprestimo.ToString("dd/MM/yyyy")</td>
+
+            <td>@item.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</td>
+
+            <td>
+                @(item.DataRealDevolucao.HasValue
+                    ? item.DataRealDevolucao.Value.ToString("dd/MM/yyyy")
+                    : "---")
+            </td>
+
+            <td>@item.Status</td>
+
+            <td>
+                R$ @item.Multa.ToString("F2")
+            </td>
+
+            <td>
+
+                @if (!administrador &&
+                     item.UsuarioId == usuarioId &&
+                     item.DataRealDevolucao == null)
+                {
+                    <a asp-action="Devolver"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning">
+
+                        Devolver
+
+                    </a>
+                }
+
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,68 @@
+@model BibliotecaMVC.Models.Emprestimo
+
+@{
+    ViewData["Title"] = "Devolver";
+}
+
+<h1>Devolução de Livro</h1>
+
+<h3>Confirma a devolução deste empréstimo?</h3>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">
+        Usuário
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.Usuario?.NomeCompleto
+    </dd>
+
+    <dt class="col-sm-3">
+        Livro
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.Livro?.Nome
+    </dd>
+
+    <dt class="col-sm-3">
+        Data Empréstimo
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.DataEmprestimo.ToString("dd/MM/yyyy")
+    </dd>
+
+    <dt class="col-sm-3">
+        Devolução Prevista
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.DataPrevistaDevolucao.ToString("dd/MM/yyyy")
+    </dd>
+
+</dl>
+
+<form asp-action="Devolver">
+
+    <input
+        type="hidden"
+        asp-for="Id"/>
+
+    <input
+        type="submit"
+        value="Confirmar Devolução"
+        class="btn btn-success"/>
+
+    <a
+        asp-action="Historico"
+        class="btn btn-secondary">
+
+        Cancelar
+
+    </a>
+
+</form>

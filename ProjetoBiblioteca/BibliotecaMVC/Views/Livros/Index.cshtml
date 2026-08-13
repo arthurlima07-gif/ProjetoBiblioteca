@@ -1,0 +1,176 @@
+@model IEnumerable<BibliotecaMVC.Models.Livro>
+
+@{
+    ViewData["Title"] = "Livros";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1>
+            📚 Acervo da Biblioteca
+        </h1>
+
+        <p class="text-secondary">
+
+            Total de livros cadastrados:
+            <strong>@Model.Count()</strong>
+
+        </p>
+
+    </div>
+
+    <div>
+
+        <a asp-action="Create"
+           class="btn btn-success btn-lg">
+
+            ➕ Novo Livro
+
+        </a>
+
+    </div>
+
+</div>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">
+
+        @TempData["Sucesso"]
+
+    </div>
+}
+
+<div class="table-responsive">
+
+    <table class="table table-hover table-bordered align-middle">
+
+        <thead>
+
+        <tr>
+
+            <th>Livro</th>
+
+            <th>Autor</th>
+
+            <th>Estoque</th>
+
+            <th>Faixa Etária</th>
+
+            <th>Categoria</th>
+
+            <th>Ano</th>
+
+            <th width="230">Ações</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+
+                    <strong>
+
+                        @item.Nome
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    @item.Autor
+
+                </td>
+
+                <td>
+
+                    @if (item.QuantidadeEstoque > 0)
+                    {
+                        <span class="badge bg-success">
+
+                            @item.QuantidadeEstoque
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+
+                            Esgotado
+
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+
+                    <span class="badge bg-warning text-dark">
+
+                        @item.FaixaEtaria anos
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <span class="badge bg-primary">
+
+                        @item.Categoria
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    @item.AnoPublicacao
+
+                </td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-primary">
+
+                        Editar
+
+                    </a>
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-secondary">
+
+                        Detalhes
+
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-danger">
+
+                        Excluir
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+
+</div>

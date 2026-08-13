@@ -1,0 +1,79 @@
+@model IEnumerable<BibliotecaMVC.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<h2>Usuários</h2>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Sucesso"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Novo Usuário
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+    <tr>
+        <th>Nome</th>
+        <th>E-mail</th>
+        <th>Idade</th>
+        <th>Status</th>
+        <th>Ações</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.NomeCompleto</td>
+
+            <td>@item.Email</td>
+
+            <td>@item.Idade</td>
+
+            <td>
+                @(item.Ativo ? "Ativo" : "Inativo")
+            </td>
+
+            <td>
+
+                <a asp-action="Details"
+                   asp-route-id="@item.Id"
+                   class="btn btn-info btn-sm">
+                    Detalhes
+                </a>
+
+                <a asp-action="Edit"
+                   asp-route-id="@item.Id"
+                   class="btn btn-warning btn-sm">
+                    Editar
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@item.Id"
+                   class="btn btn-danger btn-sm">
+                    Excluir
+                </a>
+
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>

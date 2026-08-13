@@ -1,0 +1,181 @@
+@model IEnumerable<BibliotecaMVC.Models.Livro>
+
+@{
+    ViewData["Title"] = "Livros Disponíveis";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1>
+
+            📚 Livros Disponíveis
+
+        </h1>
+
+        <p class="text-secondary">
+
+            Total disponível:
+            <strong>@Model.Count()</strong>
+
+        </p>
+
+    </div>
+
+</div>
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">
+
+        @TempData["Erro"]
+
+    </div>
+}
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">
+
+        @TempData["Sucesso"]
+
+    </div>
+}
+
+<div class="card mb-4 shadow">
+
+    <div class="card-body">
+
+        <input
+            type="text"
+            class="form-control"
+            placeholder="🔍 Pesquisar livro (visual da etapa 1)"/>
+
+    </div>
+
+</div>
+
+<div class="table-responsive">
+
+    <table class="table table-hover table-bordered align-middle">
+
+        <thead>
+
+        <tr>
+
+            <th>Livro</th>
+
+            <th>Autor</th>
+
+            <th>Categoria</th>
+
+            <th>Estoque</th>
+
+            <th>Faixa Etária</th>
+
+            <th width="150">
+
+                Ação
+
+            </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+
+                    <strong>
+
+                        @item.Nome
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    @item.Autor
+
+                </td>
+
+                <td>
+
+                    <span class="badge bg-primary">
+
+                        @item.Categoria
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    @if (item.QuantidadeEstoque > 3)
+                    {
+                        <span class="badge bg-success">
+
+                            @item.QuantidadeEstoque
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">
+
+                            @item.QuantidadeEstoque
+
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+
+                    <span class="badge bg-secondary">
+
+                        @item.FaixaEtaria anos
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <form asp-action="Registrar"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input
+                            type="hidden"
+                            name="livroId"
+                            value="@item.Id" />
+
+                        <button
+                            type="submit"
+                            class="btn btn-success w-100">
+
+                            📖 Emprestar
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+
+</div>

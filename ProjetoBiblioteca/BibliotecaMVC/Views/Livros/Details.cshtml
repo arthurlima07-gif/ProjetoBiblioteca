@@ -1,0 +1,39 @@
+@model BibliotecaMVC.Models.Livro
+
+@{
+    ViewData["Title"] = "Detalhes";
+}
+
+<h1>Detalhes do Livro</h1>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">Nome</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+
+    <dt class="col-sm-3">Autor</dt>
+    <dd class="col-sm-9">@Model.Autor</dd>
+
+    <dt class="col-sm-3">Estoque</dt>
+    <dd class="col-sm-9">@Model.QuantidadeEstoque</dd>
+
+    <dt class="col-sm-3">Faixa Etária</dt>
+    <dd class="col-sm-9">@Model.FaixaEtaria</dd>
+
+    <dt class="col-sm-3">Categoria</dt>
+    <dd class="col-sm-9">@Model.Categoria</dd>
+
+    <dt class="col-sm-3">Ano</dt>
+    <dd class="col-sm-9">@Model.AnoPublicacao</dd>
+
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+    Editar
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Voltar
+</a>

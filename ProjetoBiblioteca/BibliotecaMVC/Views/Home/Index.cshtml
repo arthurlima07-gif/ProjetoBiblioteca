@@ -1,0 +1,348 @@
+﻿@{
+    ViewData["Title"] = "Início";
+
+    bool administrador =
+        Context.Session.GetString("EhAdministrador") == "True";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="display-4">
+
+            📚 BibliotecaMVC
+
+        </h1>
+
+        <p class="lead">
+
+            Bem-vindo,
+
+            <strong>
+
+                @Context.Session.GetString("UsuarioNome")
+
+            </strong>
+
+        </p>
+        
+        @if (administrador)
+        {
+            <div class="row mb-5">
+
+                <div class="col-md-3">
+
+                    <div class="card text-center shadow">
+
+                        <div class="card-body">
+
+                            <h1>📚</h1>
+
+                            <h3>
+
+                                @ViewBag.TotalLivros
+
+                            </h3>
+
+                            <p>
+
+                                Livros
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card text-center shadow">
+
+                        <div class="card-body">
+
+                            <h1>👥</h1>
+
+                            <h3>
+
+                                @ViewBag.TotalUsuarios
+
+                            </h3>
+
+                            <p>
+
+                                Usuários
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card text-center shadow">
+
+                        <div class="card-body">
+
+                            <h1>📖</h1>
+
+                            <h3>
+
+                                @ViewBag.TotalEmprestimos
+
+                            </h3>
+
+                            <p>
+
+                                Empréstimos Ativos
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card text-center shadow">
+
+                        <div class="card-body">
+
+                            <h1>⚠️</h1>
+
+                            <h3>
+
+                                @ViewBag.TotalAtrasados
+
+                            </h3>
+
+                            <p>
+
+                                Atrasados
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    @if (administrador)
+    {
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card shadow-lg h-100">
+
+                    <div class="card-body text-center">
+
+                        <h1>
+                            👥
+                        </h1>
+
+                        <h3>
+
+                            Usuários
+
+                        </h3>
+
+                        <p>
+
+                            Gerenciar usuários do sistema.
+
+                        </p>
+
+                        <a asp-controller="Usuarios"
+                           asp-action="Index"
+                           class="btn btn-primary w-100">
+
+                            Acessar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-lg h-100">
+
+                    <div class="card-body text-center">
+
+                        <h1>
+                            📚
+                        </h1>
+
+                        <h3>
+
+                            Livros
+
+                        </h3>
+
+                        <p>
+
+                            Gerenciar o acervo.
+
+                        </p>
+
+                        <a asp-controller="Livros"
+                           asp-action="Index"
+                           class="btn btn-success w-100">
+
+                            Acessar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-lg h-100">
+
+                    <div class="card-body text-center">
+
+                        <h1>
+                            📖
+                        </h1>
+
+                        <h3>
+
+                            Histórico
+
+                        </h3>
+
+                        <p>
+
+                            Consultar todos os empréstimos.
+
+                        </p>
+
+                        <a asp-controller="Emprestimos"
+                           asp-action="Historico"
+                           class="btn btn-warning w-100">
+
+                            Acessar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="card shadow-lg h-100">
+
+                    <div class="card-body text-center">
+
+                        <h1>
+                            📚
+                        </h1>
+
+                        <h3>
+
+                            Livros Disponíveis
+
+                        </h3>
+
+                        <p>
+
+                            Visualize e realize empréstimos.
+
+                        </p>
+
+                        <a asp-controller="Emprestimos"
+                           asp-action="Index"
+                           class="btn btn-success w-100">
+
+                            Entrar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card shadow-lg h-100">
+
+                    <div class="card-body text-center">
+
+                        <h1>
+                            📖
+                        </h1>
+
+                        <h3>
+
+                            Meus Empréstimos
+
+                        </h3>
+
+                        <p>
+
+                            Consulte e devolva seus livros.
+
+                        </p>
+
+                        <a asp-controller="Emprestimos"
+                           asp-action="Historico"
+                           class="btn btn-warning w-100">
+
+                            Entrar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    <div class="text-center mt-5">
+
+        <a asp-controller="Auth"
+           asp-action="Logout"
+           class="btn btn-danger btn-lg">
+
+            🚪 Sair do Sistema
+
+        </a>
+
+    </div>
+
+</div>

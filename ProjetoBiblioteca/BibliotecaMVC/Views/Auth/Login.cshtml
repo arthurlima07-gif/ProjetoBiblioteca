@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center align-items-center"
+     style="min-height:75vh;">
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow-lg">
+
+            <div class="card-body p-5">
+
+                <div class="text-center mb-4">
+
+                    <h1 style="font-size:60px;">
+                        📚
+                    </h1>
+
+                    <h2 class="fw-bold">
+                        BibliotecaMVC
+                    </h2>
+
+                    <p class="text-secondary">
+
+                        Sistema de Gerenciamento de Biblioteca
+
+                    </p>
+
+                </div>
+
+                @if (ViewBag.Erro != null)
+                {
+                    <div class="alert alert-danger text-center">
+
+                        @ViewBag.Erro
+
+                    </div>
+                }
+
+                <form asp-action="Login"
+                      method="post">
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+
+                            E-mail
+
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Digite seu e-mail"
+                            required />
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+
+                            Senha
+
+                        </label>
+
+                        <input
+                            type="password"
+                            name="senha"
+                            class="form-control"
+                            placeholder="Digite sua senha"
+                            required />
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100 btn-lg">
+
+                        Entrar
+
+                    </button>
+
+                </form>
+
+                <hr class="mt-4">
+
+                <div class="text-center">
+
+                    <small class="text-secondary">
+
+                        BibliotecaMVC © 2026
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

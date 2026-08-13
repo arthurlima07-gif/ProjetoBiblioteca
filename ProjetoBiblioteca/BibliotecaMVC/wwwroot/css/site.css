@@ -1,0 +1,240 @@
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* ===========================
+   TEMA GERAL
+=========================== */
+
+body {
+  background: #1b1b1b;
+  color: #e8e8e8;
+  margin-bottom: 80px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  transition: .3s;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar {
+  background: #101010 !important;
+  border-bottom: 2px solid #b8860b !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,.4);
+}
+
+.navbar-brand {
+  color: #d4af37 !important;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.nav-link {
+  color: #d8d8d8 !important;
+  transition: .25s;
+}
+
+.nav-link:hover {
+  color: #d4af37 !important;
+}
+
+/* ===========================
+   TÍTULOS
+=========================== */
+
+h1, h2, h3, h4, h5 {
+  color: #d4af37;
+  margin-bottom: 20px;
+}
+
+/* ===========================
+   CARDS
+=========================== */
+
+.card {
+  background: #242424;
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   TABELAS
+=========================== */
+
+.table {
+  color: #e8e8e8;
+  background: #242424;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #0f3d4c;
+  color: #d4af37;
+}
+
+.table td,
+.table th {
+  color: #ffffff;
+  border-color: #444;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background: #2a2a2a;
+}
+
+.table-hover tbody tr:hover {
+  background: #333;
+}
+
+/* ===========================
+   FORMULÁRIOS
+=========================== */
+
+.form-control,
+.form-select {
+  background: #2a2a2a;
+  border: 1px solid #555;
+  color: white;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: #2a2a2a;
+  color: white;
+  border-color: #d4af37;
+  box-shadow: 0 0 10px rgba(212,175,55,.3);
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 10px rgba(212,175,55,.3);
+}
+
+/* ===========================
+   BOTÕES
+=========================== */
+
+.btn {
+  transition: .25s;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #0f3d4c;
+  border-color: #0f3d4c;
+}
+
+.btn-primary:hover {
+  background: #15566b;
+}
+
+.btn-success {
+  background: #1f6f3b;
+  border-color: #1f6f3b;
+}
+
+.btn-success:hover {
+  background: #27874a;
+}
+
+.btn-warning {
+  color: black;
+  background: #d4af37;
+  border-color: #d4af37;
+}
+
+.btn-warning:hover {
+  background: #e5c65b;
+}
+
+.btn-danger:hover {
+  transform: scale(1.03);
+}
+
+/* ===========================
+   ALERTAS
+=========================== */
+
+.alert-success {
+  background: #173c22;
+  color: #8cffae;
+  border: none;
+}
+
+.alert-danger {
+  background: #471717;
+  color: #ffb0b0;
+  border: none;
+}
+
+/* ===========================
+   LINKS
+=========================== */
+
+a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #f0d77a;
+}
+
+/* ===========================
+   RODAPÉ
+=========================== */
+
+.footer {
+  background: #101010;
+  color: #888;
+  padding: 10px;
+  border-top: 2px solid #b8860b;
+}
+
+/* ===========================
+   FOCUS
+=========================== */
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  outline: none;
+}
+
+/* ===========================
+   ANIMAÇÕES
+=========================== */
+
+.container {
+  animation: fadein .4s;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

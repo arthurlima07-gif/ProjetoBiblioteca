@@ -1,0 +1,52 @@
+@model BibliotecaMVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Excluir";
+}
+
+<h2>Excluir Usuário</h2>
+
+<div class="alert alert-danger">
+
+    Tem certeza que deseja excluir este usuário?
+
+</div>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">
+        Nome
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.NomeCompleto
+    </dd>
+
+    <dt class="col-sm-3">
+        E-mail
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.Email
+    </dd>
+
+</dl>
+
+<form asp-action="Delete">
+
+    <input type="hidden"
+           asp-for="Id"/>
+
+    <button type="submit"
+            class="btn btn-danger">
+        Excluir
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

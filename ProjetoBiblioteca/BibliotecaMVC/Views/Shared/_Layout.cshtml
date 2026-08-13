@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0"/>
+
+    <title>@ViewData["Title"] - BibliotecaMVC</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true"/>
+
+    <link rel="stylesheet"
+          href="~/BibliotecaMVC.styles.css"
+          asp-append-version="true"/>
+</head>
+
+<body>
+
+@{
+    bool logado =
+        Context.Session.GetInt32("UsuarioId") != null;
+
+    bool administrador =
+        Context.Session.GetString("EhAdministrador") == "True";
+}
+
+<header>
+
+@if (logado)
+{
+    <nav class="navbar navbar-expand-lg navbar-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold"
+               asp-controller="Home"
+               asp-action="Index">
+
+                <i class="bi bi-book-half"></i>
+
+                BibliotecaMVC
+
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="menu">
+
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Index">
+
+                            <i class="bi bi-house-door-fill"></i>
+
+                            Início
+
+                        </a>
+
+                    </li>
+
+                    @if (administrador)
+                    {
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Usuarios"
+                               asp-action="Index">
+
+                                <i class="bi bi-people-fill"></i>
+
+                                Usuários
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Livros"
+                               asp-action="Index">
+
+                                <i class="bi bi-journal-bookmark-fill"></i>
+
+                                Livros
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Emprestimos"
+                               asp-action="Historico">
+
+                                <i class="bi bi-clock-history"></i>
+
+                                Histórico
+
+                            </a>
+
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Emprestimos"
+                               asp-action="Index">
+
+                                <i class="bi bi-book-fill"></i>
+
+                                Livros Disponíveis
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Emprestimos"
+                               asp-action="Historico">
+
+                                <i class="bi bi-clock-history"></i>
+
+                                Meus Empréstimos
+
+                            </a>
+
+                        </li>
+                    }
+
+                </ul>
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+
+                        <span class="navbar-text text-light me-4">
+
+                            <i class="bi bi-person-circle text-warning"></i>
+
+                            @Context.Session.GetString("UsuarioNome")
+
+                        </span>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link text-warning"
+                           asp-controller="Auth"
+                           asp-action="Logout">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            Sair
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+}
+
+</header>
+
+<div class="container mt-4">
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success">
+
+            <i class="bi bi-check-circle-fill"></i>
+
+            @TempData["Sucesso"]
+
+        </div>
+    }
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+
+            <i class="bi bi-exclamation-triangle-fill"></i>
+
+            @TempData["Erro"]
+
+        </div>
+    }
+
+    <main role="main">
+
+        @RenderBody()
+
+    </main>
+
+</div>
+
+<footer class="footer mt-5">
+
+    <div class="container text-center">
+
+        <h5 class="mb-2">
+
+            <i class="bi bi-book-half text-warning"></i>
+
+            BibliotecaMVC
+
+        </h5>
+
+        </div>
+
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/site.js"
+        asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
